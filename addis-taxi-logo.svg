@@ -1,0 +1,302 @@
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap');
+      .logo-text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 800; letter-spacing: -0.5px; }
+      .tagline { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; letter-spacing: 0.5px; }
+    </style>
+    
+    <!-- Gradient for premium feel -->
+    <linearGradient id="darkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d0d0d;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFC700;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- ============================================ -->
+  <!-- SECTION 1: MAIN HORIZONTAL LOGO -->
+  <!-- ============================================ -->
+  <g id="main-logo">
+    <!-- Background for presentation -->
+    <rect x="10" y="10" width="280" height="120" rx="12" fill="#f8f8f8" stroke="#e0e0e0" stroke-width="1"/>
+    
+    <!-- Icon: Modern "A" with motion lines (taxi concept) -->
+    <g id="icon-a">
+      <!-- Left diagonal stroke of "A" -->
+      <line x1="50" y1="110" x2="70" y2="40" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      
+      <!-- Right diagonal stroke of "A" -->
+      <line x1="90" y1="110" x2="70" y2="40" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      
+      <!-- Horizontal bar of "A" -->
+      <line x1="52" y1="85" x2="88" y2="85" stroke="#FFD700" stroke-width="6" stroke-linecap="round"/>
+      
+      <!-- Motion lines (speed/movement) -->
+      <line x1="100" y1="55" x2="115" y2="55" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <line x1="105" y1="70" x2="125" y2="70" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      <line x1="100" y1="85" x2="120" y2="85" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    </g>
+    
+    <!-- Text: ADDIS TAXI -->
+    <text x="140" y="75" font-size="32" class="logo-text" fill="#1a1a1a">ADDIS TAXI</text>
+    
+    <!-- Tagline -->
+    <text x="140" y="105" font-size="11" class="tagline" fill="#666" letter-spacing="1.5">SMART MOBILITY</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 2: APP ICON VERSION (Square) -->
+  <!-- ============================================ -->
+  <g id="app-icon" transform="translate(320, 10)">
+    <!-- Background -->
+    <rect x="0" y="0" width="120" height="120" rx="28" fill="#1a1a1a"/>
+    
+    <!-- Icon: Modern "A" with motion -->
+    <g transform="translate(30, 20)">
+      <!-- Left diagonal -->
+      <line x1="15" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      
+      <!-- Right diagonal -->
+      <line x1="45" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      
+      <!-- Horizontal bar -->
+      <line x1="18" y1="50" x2="42" y2="50" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/>
+      
+      <!-- Motion dots (modern tech feel) -->
+      <circle cx="55" cy="30" r="2.5" fill="#FFD700" opacity="0.8"/>
+      <circle cx="55" cy="45" r="2.5" fill="#FFD700" opacity="0.6"/>
+      <circle cx="55" cy="60" r="2.5" fill="#FFD700" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 3: MONOGRAM "AT" VERSION -->
+  <!-- ============================================ -->
+  <g id="monogram" transform="translate(470, 10)">
+    <!-- Background -->
+    <rect x="0" y="0" width="120" height="120" rx="28" fill="#1a1a1a"/>
+    
+    <!-- "AT" Monogram -->
+    <g transform="translate(20, 25)">
+      <!-- "A" -->
+      <line x1="10" y1="60" x2="20" y2="10" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="30" y1="60" x2="20" y2="10" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="12" y1="40" x2="28" y2="40" stroke="#FFD700" stroke-width="4" stroke-linecap="round"/>
+      
+      <!-- "T" -->
+      <line x1="45" y1="10" x2="55" y2="10" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/>
+      <line x1="50" y1="10" x2="50" y2="60" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 4: DARK BACKGROUND VERSION -->
+  <!-- ============================================ -->
+  <g id="dark-version" transform="translate(620, 10)">
+    <!-- Dark background -->
+    <rect x="0" y="0" width="280" height="120" rx="12" fill="#1a1a1a"/>
+    
+    <!-- Icon -->
+    <g id="icon-dark">
+      <line x1="50" y1="110" x2="70" y2="40" stroke="#FFD700" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="90" y1="110" x2="70" y2="40" stroke="#FFD700" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="52" y1="85" x2="88" y2="85" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="100" y1="55" x2="115" y2="55" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <line x1="105" y1="70" x2="125" y2="70" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      <line x1="100" y1="85" x2="120" y2="85" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    </g>
+    
+    <!-- Text -->
+    <text x="140" y="75" font-size="32" class="logo-text" fill="#ffffff">ADDIS TAXI</text>
+    <text x="140" y="105" font-size="11" class="tagline" fill="#999" letter-spacing="1.5">SMART MOBILITY</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 5: LIGHT BACKGROUND VERSION -->
+  <!-- ============================================ -->
+  <g id="light-version" transform="translate(920, 10)">
+    <!-- Light background -->
+    <rect x="0" y="0" width="280" height="120" rx="12" fill="#ffffff" stroke="#FFD700" stroke-width="2"/>
+    
+    <!-- Icon -->
+    <g id="icon-light">
+      <line x1="50" y1="110" x2="70" y2="40" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="90" y1="110" x2="70" y2="40" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="52" y1="85" x2="88" y2="85" stroke="#FFD700" stroke-width="6" stroke-linecap="round"/>
+      <line x1="100" y1="55" x2="115" y2="55" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <line x1="105" y1="70" x2="125" y2="70" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      <line x1="100" y1="85" x2="120" y2="85" stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    </g>
+    
+    <!-- Text -->
+    <text x="140" y="75" font-size="32" class="logo-text" fill="#1a1a1a">ADDIS TAXI</text>
+    <text x="140" y="105" font-size="11" class="tagline" fill="#666" letter-spacing="1.5">SMART MOBILITY</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 6: ICON ONLY (Multiple Sizes) -->
+  <!-- ============================================ -->
+  <g id="icon-sizes">
+    <!-- 256px version -->
+    <g transform="translate(10, 160)">
+      <text x="0" y="20" font-size="12" class="tagline" fill="#666">256px Icon</text>
+      <rect x="0" y="30" width="120" height="120" rx="28" fill="#1a1a1a"/>
+      <g transform="translate(30, 50)">
+        <line x1="15" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="50" x2="42" y2="50" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="55" cy="30" r="2.5" fill="#FFD700" opacity="0.8"/>
+        <circle cx="55" cy="45" r="2.5" fill="#FFD700" opacity="0.6"/>
+        <circle cx="55" cy="60" r="2.5" fill="#FFD700" opacity="0.4"/>
+      </g>
+    </g>
+
+    <!-- 128px version -->
+    <g transform="translate(160, 160)">
+      <text x="0" y="20" font-size="12" class="tagline" fill="#666">128px Icon</text>
+      <rect x="0" y="30" width="80" height="80" rx="18" fill="#1a1a1a"/>
+      <g transform="translate(20, 40)">
+        <line x1="10" y1="47" x2="20" y2="10" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="30" y1="47" x2="20" y2="10" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="12" y1="33" x2="28" y2="33" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="37" cy="20" r="1.5" fill="#FFD700" opacity="0.8"/>
+        <circle cx="37" cy="30" r="1.5" fill="#FFD700" opacity="0.6"/>
+        <circle cx="37" cy="40" r="1.5" fill="#FFD700" opacity="0.4"/>
+      </g>
+    </g>
+
+    <!-- 64px version -->
+    <g transform="translate(280, 160)">
+      <text x="0" y="20" font-size="12" class="tagline" fill="#666">64px Icon</text>
+      <rect x="0" y="30" width="60" height="60" rx="14" fill="#1a1a1a"/>
+      <g transform="translate(15, 35)">
+        <line x1="7" y1="35" x2="15" y2="8" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="23" y1="35" x2="15" y2="8" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="9" y1="25" x2="21" y2="25" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 32px version -->
+    <g transform="translate(380, 160)">
+      <text x="0" y="20" font-size="12" class="tagline" fill="#666">32px Icon</text>
+      <rect x="0" y="30" width="40" height="40" rx="8" fill="#1a1a1a"/>
+      <g transform="translate(10, 22)">
+        <line x1="5" y1="23" x2="10" y2="5" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15" y1="23" x2="10" y2="5" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="6" y1="16" x2="14" y2="16" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 7: COLOR VARIATIONS -->
+  <!-- ============================================ -->
+  <g id="color-variations" transform="translate(10, 280)">
+    <text x="0" y="0" font-size="14" class="logo-text" fill="#1a1a1a">Color Variations</text>
+    
+    <!-- Black & Gold (Primary) -->
+    <g transform="translate(0, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">Black & Gold</text>
+      <rect x="0" y="10" width="100" height="100" rx="20" fill="#1a1a1a"/>
+      <g transform="translate(25, 35)">
+        <line x1="12" y1="55" x2="25" y2="12" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="38" y1="55" x2="25" y2="12" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15" y1="40" x2="35" y2="40" stroke="#FFD700" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Dark Green & Gold (Ethiopian) -->
+    <g transform="translate(130, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">Green & Gold</text>
+      <rect x="0" y="10" width="100" height="100" rx="20" fill="#1a4d2e"/>
+      <g transform="translate(25, 35)">
+        <line x1="12" y1="55" x2="25" y2="12" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="38" y1="55" x2="25" y2="12" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15" y1="40" x2="35" y2="40" stroke="#FFD700" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Navy & Gold (Premium) -->
+    <g transform="translate(260, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">Navy & Gold</text>
+      <rect x="0" y="10" width="100" height="100" rx="20" fill="#0a1f3f"/>
+      <g transform="translate(25, 35)">
+        <line x1="12" y1="55" x2="25" y2="12" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="38" y1="55" x2="25" y2="12" stroke="#FFD700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15" y1="40" x2="35" y2="40" stroke="#FFD700" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- White & Black (Minimal) -->
+    <g transform="translate(390, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">White & Black</text>
+      <rect x="0" y="10" width="100" height="100" rx="20" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+      <g transform="translate(25, 35)">
+        <line x1="12" y1="55" x2="25" y2="12" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="38" y1="55" x2="25" y2="12" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15" y1="40" x2="35" y2="40" stroke="#FFD700" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 8: USAGE EXAMPLES -->
+  <!-- ============================================ -->
+  <g id="usage" transform="translate(550, 280)">
+    <text x="0" y="0" font-size="14" class="logo-text" fill="#1a1a1a">Usage Examples</text>
+    
+    <!-- Car Sticker -->
+    <g transform="translate(0, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">Car Sticker</text>
+      <rect x="0" y="10" width="120" height="100" rx="8" fill="#f0f0f0" stroke="#ddd" stroke-width="1"/>
+      <g transform="translate(10, 30)">
+        <line x1="15" y1="55" x2="30" y2="12" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="55" x2="30" y2="12" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="40" x2="42" y2="40" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <text x="60" y="50" font-size="16" class="logo-text" fill="#1a1a1a">ADDIS</text>
+      <text x="60" y="70" font-size="10" class="tagline" fill="#666">TAXI</text>
+    </g>
+
+    <!-- Uniform Badge -->
+    <g transform="translate(140, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">Uniform Badge</text>
+      <rect x="0" y="10" width="120" height="100" rx="8" fill="#1a1a1a"/>
+      <circle cx="60" cy="60" r="45" fill="none" stroke="#FFD700" stroke-width="2"/>
+      <g transform="translate(35, 40)">
+        <line x1="12" y1="40" x2="25" y2="8" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="38" y1="40" x2="25" y2="8" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15" y1="28" x2="35" y2="28" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Billboard -->
+    <g transform="translate(280, 20)">
+      <text x="0" y="0" font-size="10" class="tagline" fill="#666">Billboard</text>
+      <rect x="0" y="10" width="120" height="100" rx="8" fill="#FFD700"/>
+      <g transform="translate(20, 25)">
+        <line x1="15" y1="55" x2="30" y2="12" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="45" y1="55" x2="30" y2="12" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="40" x2="42" y2="40" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <text x="10" y="85" font-size="12" class="logo-text" fill="#1a1a1a">ADDIS TAXI</text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- DESIGN NOTES -->
+  <!-- ============================================ -->
+  <g id="notes" transform="translate(10, 360)">
+    <text x="0" y="0" font-size="11" class="tagline" fill="#999">
+      Design: Modern "A" monogram with motion lines • Colors: Black & Gold (primary), Green & Gold (Ethiopian), Navy & Gold (premium)
+    </text>
+    <text x="0" y="18" font-size="11" class="tagline" fill="#999">
+      Scalable: Works at 32px to 512px • Versatile: App icons, websites, vehicles, uniforms, billboards • Premium: Uber/Bolt/Careem level
+    </text>
+  </g>
+</svg>

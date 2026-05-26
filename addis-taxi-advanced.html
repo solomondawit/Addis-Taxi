@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0d1117"/>
+<meta name="description" content="Addis Taxi - Advanced Ride-Hailing Platform for Ethiopia"/>
+<title>🚕 Addis Taxi — Advanced Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#FFCC00;--yd:#E6B800;--bg:#0d1117;--card:#161b22;--bdr:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--red:#f85149;--blu:#58a6ff;--org:#fb8500}
+html,body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow:hidden}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+
+/* LAYOUT */
+.app{display:none;min-height:100vh;flex-direction:column}
+.app.active{display:flex}
+
+/* SPLASH */
+#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0d1117,#161b22);text-align:center;padding:20px;overflow-y:auto}
+.s-logo-container{width:120px;height:120px;margin-bottom:20px;animation:bob 2s ease-in-out infinite}
+.s-logo-svg{width:100%;height:100%;filter:drop-shadow(0 4px 12px rgba(255,204,0,.3))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.s-title{font-size:40px;font-weight:900;color:#fff;margin-bottom:6px}
+.s-title span{color:var(--y)}
+.s-sub{color:var(--mut);font-size:15px;margin-bottom:40px}
+.s-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;width:100%;margin-bottom:32px}
+.s-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:28px 18px;cursor:pointer;transition:all .2s;text-align:center}
+.s-card:hover{border-color:var(--y);transform:translateY(-4px);box-shadow:0 8px 32px rgba(255,204,0,.15)}
+.s-card .ic{font-size:38px;margin-bottom:10px}
+.s-card h3{font-size:17px;font-weight:700;color:#fff;margin-bottom:5px}
+.s-card p{font-size:12px;color:var(--mut)}
+.s-note{background:rgba(255,204,0,.08);border:1px solid rgba(255,204,0,.25);border-radius:10px;padding:14px 20px;color:var(--y);font-size:13px;max-width:480px}
+
+/* HEADER */
+.hdr{background:var(--card);border-bottom:1px solid var(--bdr);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-shrink:0}
+.hdr-logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:#fff}
+.hdr-logo span{color:var(--y)}
+.hdr-logo-mini{width:32px;height:32px}
+.hdr-nav{display:flex;align-items:center;gap:8px}
+
+/* BUTTONS */
+.btn{padding:8px 15px;border-radius:9px;font-size:13px;font-weight:600;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.by{background:var(--y);color:#000}.by:hover{background:var(--yd)}
+.bg{background:transparent;color:var(--mut);border:1px solid var(--bdr)}.bg:hover{color:#fff;border-color:var(--mut)}
+.br{background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.3)}.br:hover{background:rgba(248,81,73,.22)}
+.bgr{background:rgba(63,185,80,.12);color:var(--grn);border:1px solid rgba(63,185,80,.3)}.bgr:hover{background:rgba(63,185,80,.22)}
+.bbl{background:rgba(88,166,255,.12);color:var(--blu);border:1px solid rgba(88,166,255,.3)}.bbl:hover{background:rgba(88,166,255,.22)}
+.blg{padding:13px 20px;font-size:14px;border-radius:11px;width:100%;justify-content:center}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:13px;padding:18px}
+
+/* FORMS */
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;color:var(--mut);margin-bottom:5px;font-weight:500}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg);border:1px solid var(--bdr);border-radius:9px;padding:10px 13px;color:var(--txt);font-size:13px;outline:none;transition:border .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--y)}
+.fg select option{background:var(--card)}
+
+/* AUTH */
+.aw{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 54px);padding:20px;overflow-y:auto}
+.ab{width:100%;max-width:400px}
+.al{text-align:center;margin-bottom:24px}
+.al .ic{font-size:48px;margin-bottom:8px}
+.al h1{font-size:26px;font-weight:900;color:#fff}
+.al h1 span{color:var(--y)}
+.al p{color:var(--mut);font-size:13px;margin-top:3px}
+.ac{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:26px}
+.ac h2{font-size:17px;font-weight:700;margin-bottom:18px}
+.alink{text-align:center;margin-top:18px;font-size:13px;color:var(--mut)}
+.alink a{color:var(--y);text-decoration:none;font-weight:600}
+.stepbar{display:flex;gap:5px;margin-bottom:18px}
+.stepbar div{flex:1;height:3px;border-radius:3px;background:var(--bdr);transition:background .3s}
+.stepbar div.on{background:var(--y)}
+
+/* ALERTS */
+.ae{padding:10px 13px;border-radius:9px;font-size:13px;margin-bottom:14px}
+.ae-err{background:rgba(248,81,73,.12);border:1px solid rgba(248,81,73,.3);color:var(--red)}
+.ae-ok{background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.3);color:var(--grn)}
+.ae-info{background:rgba(88,166,255,.12);border:1px solid rgba(88,166,255,.3);color:var(--blu)}
+
+/* VEHICLE CATEGORIES */
+.vcats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
+.vcat{background:var(--bg);border:2px solid var(--bdr);border-radius:11px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.vcat:hover{border-color:var(--y);background:rgba(255,204,0,.05)}
+.vcat.sel{border-color:var(--y);background:rgba(255,204,0,.1);box-shadow:0 0 12px rgba(255,204,0,.2)}
+.vcat .ic{font-size:28px;margin-bottom:7px}
+.vcat .nm{font-size:12px;font-weight:600;margin-bottom:3px}
+.vcat .ml{font-size:11px;color:var(--mut)}.vcat .pr{font-size:11px;color:var(--y);font-weight:600;margin-top:3px}
+
+/* RIDE OPTIONS */
+.ropts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.ropt{background:var(--bg);border:1px solid var(--bdr);border-radius:9px;padding:11px;text-align:center;cursor:pointer;transition:all .2s;font-size:12px}
+.ropt:hover{border-color:var(--y);background:rgba(255,204,0,.05)}
+.ropt.sel{border-color:var(--y);background:rgba(255,204,0,.1);color:var(--y);box-shadow:0 0 8px rgba(255,204,0,.15)}
+.ropt .ic{font-size:20px;margin-bottom:5px}
+.ropt .pr{font-size:11px;color:var(--mut);margin-top:3px}.ropt.sel .pr{color:var(--y)}
+
+/* NOTIFICATIONS */
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(400px);opacity:0}}
+.notification{animation:slideIn 0.3s ease-out}
+
+/* PASSENGER HOME */
+.hlayout{display:grid;grid-template-columns:1fr 370px;height:calc(100vh - 54px)}
+.maparea{position:relative;overflow:hidden;background:#0a1520}
+.sidepanel{background:var(--card);border-left:1px solid var(--bdr);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+
+/* MAP SVG */
+.map-svg-wrap{width:100%;height:100%;position:relative}
+.map-svg-wrap svg{width:100%;height:100%}
+.map-pin{position:absolute;transform:translate(-50%,-100%);font-size:22px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));transition:all .5s ease}
+.map-car{position:absolute;transform:translate(-50%,-50%);font-size:20px;filter:drop-shadow(0 2px 6px rgba(255,204,0,.5));transition:all 1s ease}
+
+/* STATUS BADGES */
+.sb{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:18px;font-size:12px;font-weight:600}
+.sb-req{background:rgba(210,153,34,.12);color:#d2a520;border:1px solid rgba(210,153,34,.3)}
+.sb-acc{background:rgba(88,166,255,.12);color:var(--blu);border:1px solid rgba(88,166,255,.3)}
+.sb-arr{background:rgba(63,185,80,.12);color:var(--grn);border:1px solid rgba(63,185,80,.3)}
+.sb-sta{background:rgba(255,204,0,.12);color:var(--y);border:1px solid rgba(255,204,0,.3)}
+.sb-com{background:rgba(63,185,80,.12);color:var(--grn);border:1px solid rgba(63,185,80,.3)}
+.sb-can{background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.3)}
+
+/* METER */
+.mbox{background:linear-gradient(135deg,rgba(255,204,0,.07),rgba(255,204,0,.02));border:1px solid rgba(255,204,0,.2);border-radius:14px;padding:18px;text-align:center}
+.mind{display:flex;align-items:center;gap:7px;margin-bottom:10px;justify-content:center}
+.mdot{width:9px;height:9px;border-radius:50%;background:var(--grn)}
+.mdot.on{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.mfare{font-size:50px;font-weight:900;color:var(--y);line-height:1}
+.mfare.tick{animation:tick .3s ease}
+@keyframes tick{0%{transform:scale(1)}50%{transform:scale(1.07);color:#fff}100%{transform:scale(1)}}
+.munit{font-size:13px;color:var(--mut);margin-top:3px}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mstat{background:rgba(255,255,255,.04);border-radius:9px;padding:9px;text-align:center}
+.mstat .v{font-size:17px;font-weight:700;color:#fff}
+.mstat .l{font-size:11px;color:var(--mut);margin-top:2px}
+
+/* DRIVER CARD */
+.dcard{background:var(--bg);border:1px solid var(--bdr);border-radius:11px;padding:13px}
+.drow{display:flex;align-items:center;gap:11px}
+.dav{width:46px;height:46px;border-radius:50%;background:rgba(255,204,0,.12);border:2px solid var(--y);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.dinfo{flex:1}
+.dname{font-weight:700;font-size:14px}
+.drat{font-size:12px;color:var(--mut);margin-top:2px}
+.vtag{background:rgba(255,204,0,.08);border:1px solid rgba(255,204,0,.18);border-radius:7px;padding:7px 11px;font-size:12px;margin-top:9px;display:flex;justify-content:space-between;align-items:center}
+.plate{background:var(--y);color:#000;font-weight:800;padding:2px 7px;border-radius:4px;font-size:11px}
+
+/* ROUTE */
+.rbox{background:var(--bg);border:1px solid var(--bdr);border-radius:11px;padding:13px}
+.rpt{display:flex;gap:9px;align-items:flex-start}
+.rpt+.rpt{margin-top:9px}
+.rdot{width:11px;height:11px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.rdot.a{background:var(--grn)}.rdot.b{background:var(--red)}
+.rtxt .rl{font-size:11px;color:var(--mut)}
+.rtxt .ra{font-size:13px;color:var(--txt);margin-top:1px}
+
+/* DRIVER DASHBOARD */
+.dlayout{display:grid;grid-template-columns:1fr 350px;height:calc(100vh - 54px)}
+.dmain{padding:22px;overflow-y:auto}
+.dside{background:var(--card);border-left:1px solid var(--bdr);padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.otog{background:linear-gradient(135deg,var(--card),var(--bg));border:2px solid var(--bdr);border-radius:18px;padding:28px;text-align:center;transition:all .3s}
+.otog.on{border-color:var(--grn);background:linear-gradient(135deg,rgba(63,185,80,.07),var(--bg))}
+.otic{font-size:52px;margin-bottom:10px}
+.otit{font-size:20px;font-weight:800;margin-bottom:5px}
+.osub{font-size:13px;color:var(--mut);margin-bottom:18px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.scard{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:14px;text-align:center}
+.scard .v{font-size:24px;font-weight:800}
+.scard .l{font-size:11px;color:var(--mut);margin-top:3px}
+
+/* POPUP */
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;z-index:1000;padding:14px;overflow-y:auto}
+.pop.hidden{display:none}
+.popbox{background:var(--card);border:1px solid rgba(255,204,0,.3);border-radius:18px;padding:22px;width:100%;max-width:430px;animation:sup .4s ease;margin:auto 0}
+@keyframes sup{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.poptit{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:800;color:var(--y);margin-bottom:14px}
+.pring{width:13px;height:13px;border-radius:50%;background:var(--y);animation:ring 1s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,204,0,.6)}100%{box-shadow:0 0 0 11px rgba(255,204,0,0)}}
+.pacts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+
+/* ADMIN */
+.adlayout{display:grid;grid-template-columns:210px 1fr;height:calc(100vh - 54px)}
+.adsb{background:var(--card);border-right:1px solid var(--bdr);padding:10px;display:flex;flex-direction:column;overflow-y:auto}
+.adnav{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;font-size:13px;color:var(--mut);cursor:pointer;transition:all .2s;margin-bottom:2px}
+.adnav:hover{background:rgba(255,255,255,.05);color:#fff}
+.adnav.on{background:rgba(255,204,0,.09);color:var(--y);border:1px solid rgba(255,204,0,.2)}
+.adcon{padding:22px;overflow-y:auto;height:100%}
+.adsec{display:none}
+.adsec.on{display:block}
+.ptit{font-size:21px;font-weight:800;margin-bottom:3px}
+.psub{font-size:13px;color:var(--mut);margin-bottom:18px}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.sbox{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:16px}
+.sbox .ic{font-size:22px;margin-bottom:7px}
+.sbox .n{font-size:26px;font-weight:900}
+.sbox .nm{font-size:11px;color:var(--mut);margin-top:3px}
+
+/* TABLE */
+.tw{background:var(--card);border:1px solid var(--bdr);border-radius:11px;overflow:hidden;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th{text-align:left;padding:11px 13px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--bdr);background:rgba(255,255,255,.02);white-space:nowrap}
+td{padding:10px 13px;border-bottom:1px solid rgba(48,54,61,.4);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.bdg{display:inline-block;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:600}
+.bg-grn{background:rgba(63,185,80,.12);color:var(--grn)}
+.bg-red{background:rgba(248,81,73,.12);color:var(--red)}
+.bg-yel{background:rgba(210,153,34,.12);color:#d2a520}
+.bg-blu{background:rgba(88,166,255,.12);color:var(--blu)}
+
+/* TOAST */
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bdr);color:#fff;padding:9px 18px;border-radius:18px;font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* MISC */
+.stit{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px;font-weight:600}
+.empty{text-align:center;padding:36px 18px;color:var(--mut)}
+.empty .ei{font-size:38px;margin-bottom:7px;opacity:.4}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pbtn{padding:9px;border-radius:9px;border:1px solid var(--bdr);background:transparent;color:var(--mut);font-size:13px;font-weight:600;transition:all .2s;cursor:pointer}
+.pbtn.on{background:rgba(255,204,0,.09);border-color:var(--y);color:var(--y)}
+.fp{background:var(--bg);border:1px solid var(--bdr);border-radius:9px;padding:13px}
+.fr{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.fr.tot{border-top:1px solid var(--bdr);margin-top:5px;padding-top:9px;font-weight:700;font-size:14px}
+.fr.tot .fv{color:var(--y)}
+.fnote{font-size:11px;color:var(--mut);font-style:italic;margin-top:7px}
+.ldots{display:flex;gap:4px;justify-content:center;margin-top:7px}
+.ldots span{width:7px;height:7px;border-radius:50%;background:var(--y);animation:dot 1.2s infinite}
+.ldots span:nth-child(2){animation-delay:.2s}
+.ldots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+@media(max-width:768px){
+  .hlayout,.dlayout{grid-template-columns:1fr}
+  .maparea{height:260px}
+  .srow{grid-template-columns:1fr 1fr}
+  .adlayout{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .adsb{flex-direction:row;overflow-x:auto;padding:7px;height:auto}
+  .adnav{white-space:nowrap;flex-shrink:0;margin-bottom:0}
+  .adcon{height:auto}
+  .s-cards{grid-template-columns:1fr}
+  .vcats,.ropts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div id="notifications-container" style="position:fixed;top:70px;right:20px;width:320px;max-height:calc(100vh - 100px);overflow-y:auto;z-index:1000;pointer-events:auto"></div>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="s-logo-container">
+    <svg class="s-logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Modern "A" Icon with Motion Lines -->
+      <g transform="translate(30, 20)">
+        <!-- Left diagonal of "A" -->
+        <line x1="15" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Right diagonal of "A" -->
+        <line x1="45" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Horizontal bar of "A" -->
+        <line x1="18" y1="50" x2="42" y2="50" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/>
+        <!-- Motion dots (speed/tech feel) -->
+        <circle cx="55" cy="30" r="2.5" fill="#FFD700" opacity="0.8"/>
+        <circle cx="55" cy="45" r="2.5" fill="#FFD700" opacity="0.6"/>
+        <circle cx="55" cy="60" r="2.5" fill="#FFD700" opacity="0.4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="s-title">Addis <span>Taxi</span></div>
+  <div class="s-sub">Advanced Ride-Hailing Platform · Addis Ababa, Ethiopia 🇪🇹</div>
+  <div class="s-cards">
+    <div class="s-card" onclick="openApp('passenger')"><div class="ic">👤</div><h3>Passenger</h3><p>Request rides with options</p></div>
+    <div class="s-card" onclick="openApp('driver')"><div class="ic">🚗</div><h3>Driver</h3><p>Accept rides & earn</p></div>
+    <div class="s-card" onclick="openApp('admin')"><div class="ic">⚙️</div><h3>Admin</h3><p>Manage platform</p></div>
+  </div>
+  <div class="s-note">✨ <strong>Advanced Features</strong> — Vehicle categories, ride options, document verification, referral system</div>
+</div>
+
+<!-- PASSENGER APP -->
+<div class="app" id="app-passenger">
+  <div class="hdr">
+    <div class="hdr-logo">
+      <svg class="hdr-logo-mini" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 20)">
+          <line x1="15" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="45" y1="70" x2="30" y2="15" stroke="#FFD700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="18" y1="50" x2="42" y2="50" stroke="#FFD700" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="55" cy="30" r="2.5" fill="#FFD700" opacity="0.8"/>
+          <circle cx="55" cy="45" r="2.5" fill="#FFD700" opacity="0.6"/>
+          <circle cx="55" cy="60" r="2.5" fill="#FFD700" opacity="0.4"/>
+        </g>
+      </svg>
+      Addis <span>Taxi</span> <small style="font-size:11px;color:var(--mut);font-weight:400;margin-left:4px">Passenger</small>
+    </div>
+    <div class="hdr-nav" id="p-nav-auth">
+      <button class="btn bg" onclick="pShowPage('p-login')">Login</button>
+      <button class="btn by" onclick="pShowPage('p-register')">Register</button>
+      <button class="btn bg" onclick="showSplash()">← Back</button>
+    </div>
+    <div class="hdr-nav" id="p-nav-user" style="display:none">
+      <span id="p-uname" style="font-size:13px;color:var(--mut);margin-right:6px"></span>
+      <button class="btn bg" onclick="pShowPage('p-history')">History</button>
+      <button class="btn bg" onclick="pLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="p-login" class="aw" style="display:none">
+    <div class="ab"><div class="al"><div class="ic">🚕</div><h1>Addis <span>Taxi</span></h1><p>Passenger Login</p></div>
+      <div class="ac"><h2>Welcome back</h2>
+        <div id="p-lerr" class="ae ae-err" style="display:none"></div>
+        <div class="fg"><label>Email</label><input type="email" id="p-em" value="abebe@example.com"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="p-pw" value="password123"/></div>
+        <button class="btn by blg" onclick="pLogin()">Sign In</button>
+        <div class="alink">No account? <a href="#" onclick="pShowPage('p-register')">Register</a></div>
+        <div class="ae ae-info" style="margin-top:11px;margin-bottom:0">Demo: <strong>abebe@example.com</strong> / <strong>password123</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="p-register" class="aw" style="display:none">
+    <div class="ab"><div class="al"><div class="ic">🚕</div><h1>Addis <span>Taxi</span></h1><p>Create Account</p></div>
+      <div class="ac"><h2>Create Account</h2>
+        <div id="p-rerr" class="ae ae-err" style="display:none"></div>
+        <div class="fg"><label>Full Name</label><input type="text" id="p-rn" placeholder="Abebe Kebede"/></div>
+        <div class="fg"><label>Email</label><input type="email" id="p-re" placeholder="abebe@example.com"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="p-rp" placeholder="+251 9XX XXX XXX"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="p-rpw" placeholder="••••••••"/></div>
+        <div class="fg"><label>Referral Code (optional)</label><input type="text" id="p-ref" placeholder="Enter referral code for 50 ETB bonus"/></div>
+        <button class="btn by blg" onclick="pRegister()">Create Account</button>
+        <div class="alink">Already registered? <a href="#" onclick="pShowPage('p-login')">Sign In</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="p-home" style="display:none;flex:1">
+    <div class="hlayout">
+      <!-- MAP -->
+      <div class="maparea" id="p-maparea">
+        <div id="p-map-idle" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;flex-direction:column;color:var(--mut)">
+          <div style="font-size:60px;opacity:.3;margin-bottom:10px">🗺️</div>
+          <div style="font-size:14px">Set pickup & dropoff to see route</div>
+          <div style="font-size:12px;margin-top:6px;opacity:.6">📍 Addis Ababa, Ethiopia</div>
+        </div>
+        <div id="p-map-live" style="display:none;width:100%;height:100%;position:relative;background:#0a1520">
+          <svg id="p-map-svg" viewBox="0 0 600 450" style="width:100%;height:100%;position:absolute;inset:0" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="450" fill="#0a1520"/>
+            <ellipse cx="300" cy="225" rx="180" ry="140" fill="#0d1f10" opacity=".6"/>
+            <ellipse cx="300" cy="225" rx="160" ry="120" fill="none" stroke="#1e3a2a" stroke-width="18"/>
+            <ellipse cx="300" cy="225" rx="160" ry="120" fill="none" stroke="#2a4a35" stroke-width="2"/>
+            <line x1="300" y1="0" x2="300" y2="450" stroke="#1a3028" stroke-width="14"/>
+            <line x1="300" y1="0" x2="300" y2="450" stroke="#243d30" stroke-width="2"/>
+            <line x1="0" y1="225" x2="600" y2="225" stroke="#1a3028" stroke-width="14"/>
+            <line x1="0" y1="225" x2="600" y2="225" stroke="#243d30" stroke-width="2"/>
+            <line id="p-route-line" x1="0" y1="0" x2="0" y2="0" stroke="#FFCC00" stroke-width="3" stroke-dasharray="10,5" opacity=".85" display="none"/>
+            <text x="10" y="440" fill="rgba(255,255,255,.15)" font-size="11" font-weight="600">📍 Addis Ababa, Ethiopia</text>
+          </svg>
+          <div class="map-pin" id="p-pin-a" style="display:none;color:var(--grn)">📍</div>
+          <div class="map-pin" id="p-pin-b" style="display:none;color:var(--red)">📍</div>
+          <div class="map-car" id="p-pin-car" style="display:none">🚕</div>
+        </div>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <div class="sidepanel">
+        <div><div style="font-size:17px;font-weight:800;margin-bottom:2px">Hello, <span id="p-greet">Abebe</span> 👋</div>
+          <div style="font-size:13px;color:var(--mut)">Where are you going?</div></div>
+
+        <div id="p-step-input">
+          <div class="fg"><label>📍 Pickup Location</label>
+            <input type="text" id="p-pickup" placeholder="e.g. Bole International Airport" list="addis-pl"/></div>
+          <div class="fg"><label>🏁 Dropoff Location</label>
+            <input type="text" id="p-dropoff" placeholder="e.g. Meskel Square" list="addis-pl"/></div>
+          <datalist id="addis-pl">
+            <option value="Bole International Airport"/><option value="Meskel Square"/><option value="Piazza"/>
+            <option value="Mercato"/><option value="Kazanchis"/><option value="CMC"/><option value="Sarbet"/>
+          </datalist>
+          <button class="btn by blg" onclick="pEstimate()">Get Estimate →</button>
+        </div>
+
+        <div id="p-step-vehicle" style="display:none">
+          <div class="stit">Select Vehicle</div>
+          <div class="vcats" id="p-vcats"></div>
+          <button class="btn by blg" onclick="pStep('options')">Next: Ride Options →</button>
+        </div>
+
+        <div id="p-step-options" style="display:none">
+          <div class="stit">Ride Options</div>
+          <div class="ropts" id="p-ropts"></div>
+          <button class="btn by blg" onclick="pStep('confirm')">Review Fare →</button>
+        </div>
+
+        <div id="p-step-confirm" style="display:none">
+          <div class="stit">Trip Summary</div>
+          <div class="fp">
+            <div class="fr"><span>From</span><span id="p-cf" style="color:var(--txt);text-align:right;max-width:170px;font-size:12px"></span></div>
+            <div class="fr"><span>To</span><span id="p-ct" style="color:var(--txt);text-align:right;max-width:170px;font-size:12px"></span></div>
+            <div class="fr"><span>Vehicle</span><span id="p-cveh" style="color:var(--txt)"></span></div>
+            <div class="fr tot"><span>Est. Fare</span><span class="fv" id="p-cf2"></span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px">
+            <button class="btn bg" onclick="pStep('options')">← Back</button>
+            <button class="btn by" onclick="pRequest()">Request Ride</button>
+          </div>
+        </div>
+
+        <div id="p-step-search" style="display:none;text-align:center;padding:18px 0">
+          <div style="font-size:46px;margin-bottom:10px;animation:bob 1s infinite">🚕</div>
+          <div style="font-weight:700;font-size:15px">Finding your driver...</div>
+          <div class="ldots"><span></span><span></span><span></span></div>
+        </div>
+
+        <div id="p-step-ride" style="display:none">
+          <div class="stit">Ride Status</div>
+          <div class="dcard" id="p-drvcard">
+            <div class="drow">
+              <div class="dav">🧑</div>
+              <div class="dinfo">
+                <div class="dname" id="p-dname"></div>
+                <div class="drat">⭐ <span id="p-drat"></span></div>
+              </div>
+            </div>
+            <div class="vtag"><span id="p-dveh"></span><span class="plate" id="p-dplate"></span></div>
+          </div>
+          <div class="mbox" id="p-meter" style="display:none">
+            <div class="mind"><div class="mdot on"></div>
+              <span style="font-size:12px;color:var(--mut)">Meter Running</span>
+              <span style="font-size:11px;color:var(--mut);margin-left:auto;font-family:monospace" id="p-mtime">00:00</span>
+            </div>
+            <div class="mfare" id="p-mfare">30.00</div>
+            <div class="munit">ETB</div>
+            <div class="mstats">
+              <div class="mstat"><div class="v" id="p-mdist">0.00</div><div class="l">km</div></div>
+              <div class="mstat"><div class="v" id="p-melap">00:00</div><div class="l">time</div></div>
+            </div>
+          </div>
+          <button class="btn br blg" onclick="pCancel()">Cancel Ride</button>
+        </div>
+
+        <div id="p-step-done" style="display:none;text-align:center;padding:8px 0">
+          <div style="font-size:46px;margin-bottom:7px">🎉</div>
+          <div style="font-size:19px;font-weight:800;margin-bottom:3px">Trip Completed!</div>
+          <div style="font-size:34px;font-weight:900;color:var(--y);margin-bottom:14px" id="p-finalfare">155 ETB</div>
+          <div class="stit">Rate your driver</div>
+          <div class="stars" id="p-stars">
+            <span class="star on" onclick="pRate(1)">★</span><span class="star on" onclick="pRate(2)">★</span>
+            <span class="star on" onclick="pRate(3)">★</span><span class="star on" onclick="pRate(4)">★</span>
+            <span class="star on" onclick="pRate(5)">★</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px">
+            <button class="btn bg" onclick="pNewRide()">Skip</button>
+            <button class="btn by" onclick="pSubmitRate()">Submit ★</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="p-history" style="display:none;padding:22px;max-width:680px;margin:0 auto;width:100%;overflow-y:auto">
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px">
+      <button class="btn bg" onclick="pShowPage('p-home')">← Back</button>
+      <div class="ptit" style="margin:0">Ride History</div>
+    </div>
+    <div id="p-hlist"></div>
+  </div>
+</div>
+
+<!-- DRIVER APP -->
+<div class="app" id="app-driver">
+  <div class="hdr">
+    <div class="hdr-logo">🚗 Addis <span>Taxi</span> <small style="font-size:11px;color:var(--mut);font-weight:400;margin-left:4px">Driver</small></div>
+    <div class="hdr-nav" id="d-nav-auth">
+      <button class="btn bg" onclick="dShowPage('d-login')">Login</button>
+      <button class="btn by" onclick="dShowPage('d-register')">Register</button>
+      <button class="btn bg" onclick="showSplash()">← Back</button>
+    </div>
+    <div class="hdr-nav" id="d-nav-user" style="display:none">
+      <span id="d-uname" style="font-size:13px;color:var(--mut);margin-right:6px"></span>
+      <button class="btn bg" onclick="dShowPage('d-earnings')">Earnings</button>
+      <button class="btn bg" onclick="dLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div id="d-login" class="aw" style="display:none">
+    <div class="ab"><div class="al"><div class="ic">🚗</div><h1>Addis <span>Taxi</span></h1><p>Driver Portal</p></div>
+      <div class="ac"><h2>Driver Login</h2>
+        <div id="d-lerr" class="ae ae-err" style="display:none"></div>
+        <div class="fg"><label>Email</label><input type="email" id="d-em" value="driver@example.com"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="d-pw" value="password123"/></div>
+        <button class="btn by blg" onclick="dLogin()">Sign In</button>
+        <div class="alink">New driver? <a href="#" onclick="dShowPage('d-register')">Register</a></div>
+        <div class="ae ae-info" style="margin-top:11px;margin-bottom:0">Demo: <strong>driver@example.com</strong> / <strong>password123</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="d-register" class="aw" style="display:none">
+    <div class="ab"><div class="al"><div class="ic">🚗</div><h1>Driver <span>Registration</span></h1></div>
+      <div class="ac">
+        <div class="stepbar"><div id="dsb1" class="on"></div><div id="dsb2"></div><div id="dsb3"></div><div id="dsb4"></div></div>
+        <div id="d-rerr" class="ae ae-err" style="display:none"></div>
+        
+        <!-- STEP 1: Personal Info -->
+        <div id="d-rs1">
+          <h2>Personal Info</h2>
+          <div class="fg"><label>Full Name</label><input type="text" id="d-rn" placeholder="Kebede Alemu"/></div>
+          <div class="fg"><label>Email</label><input type="email" id="d-re" placeholder="driver@example.com"/></div>
+          <div class="fg"><label>Phone</label><input type="tel" id="d-rp" placeholder="+251 9XX XXX XXX"/></div>
+          <div class="fg"><label>Password</label><input type="password" id="d-rpw" placeholder="••••••••"/></div>
+          <button class="btn by blg" onclick="dReg2()">Next →</button>
+        </div>
+        
+        <!-- STEP 2: Vehicle Info -->
+        <div id="d-rs2" style="display:none">
+          <h2>Vehicle Information</h2>
+          <div class="fg"><label>Vehicle Type</label>
+            <select id="d-rvtype" onchange="updateCarModels()">
+              <option value="">Select Vehicle Type</option>
+              <option value="sedan">Sedan (4-Seat)</option>
+              <option value="suv">SUV (5-Seat)</option>
+              <option value="van">Van (7-Seat)</option>
+              <option value="minibus">Minibus (14-Seat)</option>
+              <option value="truck">Truck (Cargo)</option>
+              <option value="luxury">Luxury (Premium)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Vehicle Category</label>
+            <select id="d-rcat">
+              <option value="ECO_4">Economy 4-Seat (1.0×)</option>
+              <option value="ECO_7">Economy 7-Seat (1.3×)</option>
+              <option value="PRM_SED">Premium Sedan (2.0×)</option>
+              <option value="LUX_SUV">Luxury SUV/V8 (3.0×)</option>
+              <option value="LIMO">Limousine (5.0×)</option>
+              <option value="SPC_ACC">Wheelchair Accessible (1.2×)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+            <div class="fg"><label>Make</label><input type="text" id="d-rmk" placeholder="Toyota"/></div>
+            <div class="fg"><label>Model</label><input type="text" id="d-rmd" placeholder="Corolla"/></div>
+            <div class="fg"><label>Year</label><input type="text" id="d-ry" placeholder="2020"/></div>
+            <div class="fg"><label>Color</label><input type="text" id="d-rc" placeholder="White"/></div>
+          </div>
+          <div class="fg"><label>Plate Number</label><input type="text" id="d-rpl" placeholder="AA-XXXXX"/></div>
+          <div class="fg"><label>Engine Number</label><input type="text" id="d-ren" placeholder="Engine serial number"/></div>
+          <div class="fg"><label>Chassis Number</label><input type="text" id="d-rcn" placeholder="Chassis serial number"/></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn bg" onclick="dRegBack()">← Back</button>
+            <button class="btn by" onclick="dReg3()">Next →</button>
+          </div>
+        </div>
+        
+        <!-- STEP 3: Face Recognition & Documents -->
+        <div id="d-rs3" style="display:none">
+          <h2>Face Recognition & Documents</h2>
+          <div class="fg"><label>📸 Face Recognition Photo</label>
+            <div style="background:var(--bg);border:2px dashed var(--bdr);border-radius:9px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById('d-face-input').click()">
+              <div style="font-size:28px;margin-bottom:7px">📸</div>
+              <div style="font-size:12px;color:var(--mut)">Click to capture face photo</div>
+              <input type="file" id="d-face-input" accept="image/*" style="display:none" onchange="handleFaceUpload(event)"/>
+              <div id="d-face-preview" style="margin-top:10px;font-size:11px;color:var(--grn)"></div>
+            </div>
+          </div>
+          <div class="fg"><label>📷 National ID (front)</label>
+            <div style="background:var(--bg);border:2px dashed var(--bdr);border-radius:9px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById('d-id-input').click()">
+              <div style="font-size:28px;margin-bottom:7px">📄</div>
+              <div style="font-size:12px;color:var(--mut)">Click to upload</div>
+              <input type="file" id="d-id-input" accept="image/*" style="display:none" onchange="handleDocUpload(event, 'id')"/>
+              <div id="d-id-preview" style="margin-top:10px;font-size:11px;color:var(--grn)"></div>
+            </div>
+          </div>
+          <div class="fg"><label>📷 Driving License</label>
+            <div style="background:var(--bg);border:2px dashed var(--bdr);border-radius:9px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById('d-lic-input').click()">
+              <div style="font-size:28px;margin-bottom:7px">📄</div>
+              <div style="font-size:12px;color:var(--mut)">Click to upload</div>
+              <input type="file" id="d-lic-input" accept="image/*" style="display:none" onchange="handleDocUpload(event, 'license')"/>
+              <div id="d-lic-preview" style="margin-top:10px;font-size:11px;color:var(--grn)"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn bg" onclick="dRegBack2()">← Back</button>
+            <button class="btn by" onclick="dReg4()">Next →</button>
+          </div>
+        </div>
+        
+        <!-- STEP 4: Plate Documentation -->
+        <div id="d-rs4" style="display:none">
+          <h2>Plate Number Documentation</h2>
+          <div class="fg"><label>📸 Vehicle Plate Photo (Front)</label>
+            <div style="background:var(--bg);border:2px dashed var(--bdr);border-radius:9px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById('d-plate-front-input').click()">
+              <div style="font-size:28px;margin-bottom:7px">📸</div>
+              <div style="font-size:12px;color:var(--mut)">Click to upload front plate</div>
+              <input type="file" id="d-plate-front-input" accept="image/*" style="display:none" onchange="handleDocUpload(event, 'plate-front')"/>
+              <div id="d-plate-front-preview" style="margin-top:10px;font-size:11px;color:var(--grn)"></div>
+            </div>
+          </div>
+          <div class="fg"><label>📸 Vehicle Plate Photo (Rear)</label>
+            <div style="background:var(--bg);border:2px dashed var(--bdr);border-radius:9px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById('d-plate-rear-input').click()">
+              <div style="font-size:28px;margin-bottom:7px">📸</div>
+              <div style="font-size:12px;color:var(--mut)">Click to upload rear plate</div>
+              <input type="file" id="d-plate-rear-input" accept="image/*" style="display:none" onchange="handleDocUpload(event, 'plate-rear')"/>
+              <div id="d-plate-rear-preview" style="margin-top:10px;font-size:11px;color:var(--grn)"></div>
+            </div>
+          </div>
+          <div class="fg"><label>� Vehicle Registration Certificate</label>
+            <div style="background:var(--bg);border:2px dashed var(--bdr);border-radius:9px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById('d-reg-input').click()">
+              <div style="font-size:28px;margin-bottom:7px">📄</div>
+              <div style="font-size:12px;color:var(--mut)">Click to upload</div>
+              <input type="file" id="d-reg-input" accept="image/*" style="display:none" onchange="handleDocUpload(event, 'registration')"/>
+              <div id="d-reg-preview" style="margin-top:10px;font-size:11px;color:var(--grn)"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn bg" onclick="dRegBack3()">← Back</button>
+            <button class="btn by" onclick="dRegister()">Complete Registration</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="d-dashboard" style="display:none;flex:1">
+    <div class="dlayout">
+      <div class="dmain">
+        <div style="font-size:19px;font-weight:800;margin-bottom:14px">Driver Dashboard</div>
+        <div class="otog" id="d-otog">
+          <div class="otic" id="d-otic">⭕</div>
+          <div class="otit" id="d-otit">You are Offline</div>
+          <div class="osub" id="d-osub">Go online to receive ride requests</div>
+          <button class="btn by blg" id="d-obtn" onclick="dToggle()" style="max-width:260px;margin:0 auto">Go Online</button>
+        </div>
+        <div class="sgrid" style="margin-top:14px">
+          <div class="scard"><div class="v" id="d-te" style="color:var(--y)">0 ETB</div><div class="l">Today's Earnings</div></div>
+          <div class="scard"><div class="v" id="d-tr">0</div><div class="l">Today's Rides</div></div>
+          <div class="scard"><div class="v" id="d-tot">0 ETB</div><div class="l">Total Earnings</div></div>
+          <div class="scard"><div class="v" id="d-rat" style="color:#d2a520">⭐ 4.8</div><div class="l">Rating</div></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="stit">Vehicle Info</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:13px">
+            <div><span style="color:var(--mut)">Vehicle: </span><span id="d-vn">White Toyota Corolla</span></div>
+            <div><span style="color:var(--mut)">Plate: </span><span class="plate" id="d-vp">AA-12345</span></div>
+            <div><span style="color:var(--mut)">Category: </span><span id="d-vcat">Economy 4-Seat</span></div>
+            <div><span style="color:var(--mut)">Status: </span><span style="color:var(--grn)">✅ Verified</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dside">
+        <div class="stit">Active Ride</div>
+        <div id="d-noride" class="empty"><div class="ei">🚕</div><p>No active ride</p></div>
+        <div id="d-aride" style="display:none">
+          <div class="dcard">
+            <div class="drow">
+              <div class="dav">👤</div>
+              <div class="dinfo"><div class="dname" id="d-pname"></div><div class="drat">⭐ <span id="d-prat"></span></div></div>
+            </div>
+          </div>
+          <div class="rbox">
+            <div class="rpt"><div class="rdot a"></div><div class="rtxt"><div class="rl">Pickup</div><div class="ra" id="d-rfrom"></div></div></div>
+            <div class="rpt"><div class="rdot b"></div><div class="rtxt"><div class="rl">Dropoff</div><div class="ra" id="d-rto"></div></div></div>
+          </div>
+          <div class="mbox" id="d-meter" style="display:none">
+            <div class="mind"><div class="mdot on"></div>
+              <span style="font-size:12px;color:var(--mut)">Meter Running</span>
+              <span style="font-size:11px;color:var(--mut);margin-left:auto;font-family:monospace" id="d-mtime">00:00</span>
+            </div>
+            <div class="mfare" id="d-mfare">30.00</div>
+            <div class="munit">ETB</div>
+          </div>
+          <button class="btn by blg" id="d-actbtn" onclick="dNext()">Start Trip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="d-earnings" style="display:none;padding:22px;max-width:580px;margin:0 auto;width:100%;overflow-y:auto">
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px">
+      <button class="btn bg" onclick="dShowPage('d-dashboard')">← Back</button>
+      <div class="ptit" style="margin:0">Earnings</div>
+    </div>
+    <div class="card" style="text-align:center;padding:30px;margin-bottom:14px">
+      <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px">Total Earnings</div>
+      <div style="font-size:54px;font-weight:900;color:var(--y)" id="d-etot">0</div>
+      <div style="color:var(--mut)">ETB</div>
+    </div>
+    <div class="sgrid">
+      <div class="scard"><div class="v" id="d-etd" style="color:var(--y)">0 ETB</div><div class="l">Today</div></div>
+      <div class="scard"><div class="v" id="d-etr">0</div><div class="l">Total Rides</div></div>
+      <div class="scard"><div class="v" id="d-erat" style="color:#d2a520">⭐ 4.8</div><div class="l">Rating</div></div>
+      <div class="scard"><div class="v" id="d-etdr">0</div><div class="l">Today's Rides</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RIDE REQUEST POPUP -->
+<div class="pop hidden" id="d-popup">
+  <div class="popbox">
+    <div class="poptit"><div class="pring"></div> New Ride Request!</div>
+    <div style="font-size:13px;color:var(--mut);margin-bottom:11px">
+      Passenger: <strong id="pp-name" style="color:#fff"></strong>
+      <span style="color:#d2a520;margin-left:5px">⭐ <span id="pp-rat"></span></span>
+    </div>
+    <div class="rbox" style="margin-bottom:11px">
+      <div class="rpt"><div class="rdot a"></div><div class="rtxt"><div class="rl">Pickup</div><div class="ra" id="pp-from"></div></div></div>
+      <div class="rpt"><div class="rdot b"></div><div class="rtxt"><div class="rl">Dropoff</div><div class="ra" id="pp-to"></div></div></div>
+    </div>
+    <div class="fp">
+      <div class="fr"><span>Est. Distance</span><span id="pp-dist" style="color:var(--txt)"></span></div>
+      <div class="fr tot"><span>Est. Fare</span><span class="fv" id="pp-fare"></span></div>
+    </div>
+    <div class="pacts">
+      <button class="btn br blg" onclick="dDecline()">Decline</button>
+      <button class="btn by blg" onclick="dAccept()">✅ Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="app" id="app-admin">
+  <div class="hdr">
+    <div class="hdr-logo">⚙️ Addis <span>Taxi</span> <small style="font-size:11px;color:var(--mut);font-weight:400;margin-left:4px">Admin</small></div>
+    <div class="hdr-nav" id="a-nav-user" style="display:none">
+      <span style="font-size:13px;color:var(--mut);margin-right:6px">Admin</span>
+      <button class="btn bg" onclick="aLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div id="a-login" class="aw">
+    <div class="ab">
+      <div class="al"><div class="ic">⚙️</div><h1>Addis <span>Taxi</span></h1><p>Admin Portal</p></div>
+      <div class="ac">
+        <h2>Admin Login</h2>
+        <div id="a-lerr" class="ae ae-err" style="display:none"></div>
+        <div class="fg"><label>Email</label><input type="email" id="a-em" value="admin@addistax.com"/></div>
+        <div class="fg"><label>Password</label><input type="password" id="a-pw" value="admin123"/></div>
+        <button class="btn by blg" onclick="aLogin()">Sign In</button>
+        <div class="ae ae-info" style="margin-top:11px;margin-bottom:0">Demo: <strong>admin@addistax.com</strong> / <strong>admin123</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="a-main" style="display:none;flex:1;overflow:hidden">
+    <div class="adlayout">
+      <div class="adsb">
+        <div class="adnav on" id="anav-dash" onclick="aSection('dash')">📊 Dashboard</div>
+        <div class="adnav" id="anav-users" onclick="aSection('users')">👥 Users</div>
+        <div class="adnav" id="anav-docs" onclick="aSection('docs')">📄 Documents</div>
+        <div class="adnav" id="anav-rides" onclick="aSection('rides')">🚕 Rides</div>
+        <div class="adnav" id="anav-settings" onclick="aSection('settings')">⚙️ Settings</div>
+        <div style="flex:1"></div>
+        <div class="adnav" onclick="aLogout()" style="color:var(--red)">🚪 Logout</div>
+      </div>
+
+      <div class="adcon">
+        <div class="adsec on" id="asec-dash">
+          <div class="ptit">Dashboard</div>
+          <div class="psub">Platform overview</div>
+          <div class="srow">
+            <div class="sbox"><div class="ic">👥</div><div class="n" id="as-pax" style="color:var(--blu)">0</div><div class="nm">Passengers</div></div>
+            <div class="sbox"><div class="ic">🚗</div><div class="n" id="as-drv" style="color:var(--grn)">0</div><div class="nm">Drivers</div></div>
+            <div class="sbox"><div class="ic">🚕</div><div class="n" id="as-rides" style="color:var(--y)">0</div><div class="nm">Total Rides</div></div>
+            <div class="sbox"><div class="ic">💰</div><div class="n" id="as-rev" style="color:#d2a520">0</div><div class="nm">Revenue (ETB)</div></div>
+          </div>
+        </div>
+
+        <div class="adsec" id="asec-users">
+          <div class="ptit">Users</div>
+          <div class="psub" id="a-ucnt">0 users</div>
+          <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap">
+            <button class="btn bg" id="uf-all" onclick="aRF('')">All</button>
+            <button class="btn bg" id="uf-passenger" onclick="aRF('passenger')">Passengers</button>
+            <button class="btn bg" id="uf-driver" onclick="aRF('driver')">Drivers</button>
+          </div>
+          <div class="tw">
+            <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Rating</th><th>Actions</th></tr></thead>
+            <tbody id="a-utbody"></tbody></table>
+          </div>
+        </div>
+
+        <div class="adsec" id="asec-docs">
+          <div class="ptit">Driver Document Verification</div>
+          <div class="psub" id="a-dcnt">0 pending</div>
+          <div id="a-doclist"></div>
+        </div>
+
+        <div class="adsec" id="asec-rides">
+          <div class="ptit">Rides</div>
+          <div class="psub" id="a-rcnt">0 rides</div>
+          <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap">
+            <button class="btn bg" id="rf-all" onclick="aSF('')">All</button>
+            <button class="btn bg" id="rf-completed" onclick="aSF('completed')">Completed</button>
+            <button class="btn bg" id="rf-cancelled" onclick="aSF('cancelled')">Cancelled</button>
+          </div>
+          <div class="tw">
+            <table><thead><tr><th>Passenger</th><th>Driver</th><th>Fare</th><th>Distance</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="a-rtbody"></tbody></table>
+          </div>
+        </div>
+
+        <div class="adsec" id="asec-settings">
+          <div class="ptit">Settings</div>
+          <div class="psub">Configure fare rates</div>
+          <div id="a-saved" class="ae ae-ok" style="display:none">✅ Settings saved</div>
+          <div style="max-width:460px">
+            <div class="card">
+              <div style="font-weight:700;font-size:15px;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--bdr)">💰 Fare Configuration</div>
+              <div class="fg"><label>Base Fare (ETB)</label>
+                <input type="number" id="a-bf" value="30" min="0" step="0.5" oninput="aFarePreview()"/></div>
+              <div class="fg"><label>Per-KM Rate (ETB/km)</label>
+                <input type="number" id="a-pk" value="25" min="0" step="0.5" oninput="aFarePreview()"/></div>
+              <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:9px;padding:13px;margin-top:3px">
+                <div style="font-size:11px;color:var(--mut);margin-bottom:9px">Live Preview</div>
+                <div style="font-size:13px;color:var(--mut);margin-bottom:9px">Formula: <code id="a-fml" style="color:var(--y)">30 + (km × 25)</code></div>
+              </div>
+            </div>
+            <button class="btn by blg" onclick="aSaveSettings()" style="margin-top:14px">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// GLOBAL STATE
+const state = {
+  app: null,
+  user: null,
+  ride: null,
+  meter: null,
+  settings: { baseFare: 30, perKm: 25 }
+};
+
+const VEHICLE_CATEGORIES = {
+  ECO_4: { name: 'Economy 4-Seat', icon: '🚗', multiplier: 1.0 },
+  ECO_7: { name: 'Economy 7-Seat', icon: '🚐', multiplier: 1.3 },
+  PRM_SED: { name: 'Premium Sedan', icon: '🚘', multiplier: 2.0 },
+  LUX_SUV: { name: 'Luxury SUV/V8', icon: '🚙', multiplier: 3.0 },
+  LIMO: { name: 'Limousine', icon: '🚛', multiplier: 5.0 },
+  SPC_ACC: { name: 'Wheelchair Accessible', icon: '♿', multiplier: 1.2 }
+};
+
+const RIDE_OPTIONS = {
+  child_seat: { name: 'Child Seat', icon: '👶', price: 30 },
+  wheelchair: { name: 'Wheelchair', icon: '♿', price: 0 },
+  luggage: { name: 'Extra Luggage', icon: '🧳', price: 50 },
+  pet: { name: 'Pet Friendly', icon: '🐕', price: 20 },
+  ac: { name: 'A/C Must', icon: '❄️', price: 0 },
+  nonsmoking: { name: 'Non-Smoking', icon: '🚭', price: 0 },
+  vip: { name: 'VIP Service', icon: '👑', price: 100 }
+};
+
+// UI FUNCTIONS
+function showSplash() {
+  document.getElementById('splash').style.display = 'flex';
+  document.querySelectorAll('.app').forEach(a => a.classList.remove('active'));
+}
+
+function openApp(app) {
+  document.getElementById('splash').style.display = 'none';
+  document.querySelectorAll('.app').forEach(a => a.classList.remove('active'));
+  document.getElementById(`app-${app}`).classList.add('active');
+  state.app = app;
+  if (app === 'passenger') pShowPage('p-login');
+  else if (app === 'driver') dShowPage('d-login');
+  else if (app === 'admin') aShowPage('a-login');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// NOTIFICATIONS SYSTEM
+function addNotification(title, message, type = 'info') {
+  const notifContainer = document.getElementById('notifications-container');
+  if (!notifContainer) return;
+  
+  const notif = document.createElement('div');
+  notif.className = `notification notif-${type}`;
+  notif.style.cssText = `
+    background: ${type === 'success' ? 'rgba(63,185,80,.12)' : type === 'error' ? 'rgba(248,81,73,.12)' : 'rgba(88,166,255,.12)'};
+    border: 1px solid ${type === 'success' ? 'rgba(63,185,80,.3)' : type === 'error' ? 'rgba(248,81,73,.3)' : 'rgba(88,166,255,.3)'};
+    color: ${type === 'success' ? 'var(--grn)' : type === 'error' ? 'var(--red)' : 'var(--blu)'};
+    padding: 14px 16px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    animation: slideIn 0.3s ease-out;
+  `;
+  
+  notif.innerHTML = `
+    <div style="font-weight: 600; margin-bottom: 4px;">${title}</div>
+    <div style="font-size: 12px; opacity: 0.9;">${message}</div>
+  `;
+  
+  notifContainer.appendChild(notif);
+  
+  // Auto remove after 5 seconds
+  setTimeout(() => {
+    notif.style.animation = 'slideOut 0.3s ease-out';
+    setTimeout(() => notif.remove(), 300);
+  }, 5000);
+}
+
+// Get notifications (for driver dashboard)
+function getNotifications() {
+  return state.notifications || [];
+}
+
+// PASSENGER FUNCTIONS
+function pShowPage(page) {
+  document.querySelectorAll('#app-passenger > div:not(.hdr)').forEach(d => d.style.display = 'none');
+  document.getElementById(page).style.display = page === 'p-home' ? 'flex' : 'flex';
+  if (page === 'p-home') {
+    document.getElementById('p-nav-auth').style.display = 'none';
+    document.getElementById('p-nav-user').style.display = 'flex';
+    document.getElementById('p-greet').textContent = state.user?.name || 'Abebe';
+  } else {
+    document.getElementById('p-nav-auth').style.display = 'flex';
+    document.getElementById('p-nav-user').style.display = 'none';
+  }
+}
+
+function pLogin() {
+  const email = document.getElementById('p-em').value;
+  const pw = document.getElementById('p-pw').value;
+  if (!email || !pw) { toast('Please fill all fields'); return; }
+  state.user = { id: '1', name: 'Abebe', email, role: 'passenger', rating: 4.8 };
+  pShowPage('p-home');
+  renderVehicleCategories();
+  renderRideOptions();
+  toast('✅ Logged in successfully');
+}
+
+function pRegister() {
+  const name = document.getElementById('p-rn').value;
+  const email = document.getElementById('p-re').value;
+  if (!name || !email) { toast('Please fill all fields'); return; }
+  state.user = { id: '2', name, email, role: 'passenger', rating: 5.0 };
+  pShowPage('p-home');
+  renderVehicleCategories();
+  renderRideOptions();
+  toast('✅ Account created');
+}
+
+function pLogout() {
+  state.user = null;
+  state.ride = null;
+  pShowPage('p-login');
+  toast('Logged out');
+}
+
+function renderVehicleCategories() {
+  const html = Object.entries(VEHICLE_CATEGORIES).map(([key, cat]) => 
+    `<div class="vcat" onclick="selVehicle('${key}')">
+      <div class="ic">${cat.icon}</div>
+      <div class="nm">${cat.name}</div>
+      <div class="ml">Base</div>
+      <div class="pr">${cat.multiplier}×</div>
+    </div>`
+  ).join('');
+  document.getElementById('p-vcats').innerHTML = html;
+}
+
+function renderRideOptions() {
+  const html = Object.entries(RIDE_OPTIONS).map(([key, opt]) => 
+    `<div class="ropt" onclick="toggleOption('${key}')">
+      <div class="ic">${opt.icon}</div>
+      <div>${opt.name}</div>
+      <div class="pr">${opt.price > 0 ? '+' + opt.price + ' ETB' : 'Free'}</div>
+    </div>`
+  ).join('');
+  document.getElementById('p-ropts').innerHTML = html;
+}
+
+function selVehicle(cat) {
+  document.querySelectorAll('#p-vcats .vcat').forEach(v => v.classList.remove('sel'));
+  event.target.closest('.vcat').classList.add('sel');
+  state.ride = { ...state.ride, vehicle: cat };
+}
+
+function toggleOption(opt) {
+  event.target.closest('.ropt').classList.toggle('sel');
+  if (!state.ride.options) state.ride.options = [];
+  if (state.ride.options.includes(opt)) {
+    state.ride.options = state.ride.options.filter(o => o !== opt);
+  } else {
+    state.ride.options.push(opt);
+  }
+}
+
+function pStep(step) {
+  document.querySelectorAll('#app-passenger [id^="p-step-"]').forEach(s => s.style.display = 'none');
+  document.getElementById(`p-step-${step}`).style.display = 'block';
+}
+
+function pEstimate() {
+  const pickup = document.getElementById('p-pickup').value;
+  const dropoff = document.getElementById('p-dropoff').value;
+  if (!pickup || !dropoff) { toast('Enter pickup & dropoff'); return; }
+  state.ride = { pickup, dropoff, distance: 8.5, options: [] };
+  document.getElementById('p-cf').textContent = pickup;
+  document.getElementById('p-ct').textContent = dropoff;
+  const fare = calculateFare(8.5, 'ECO_4', []);
+  document.getElementById('p-cf2').textContent = fare.toFixed(2) + ' ETB';
+  pStep('vehicle');
+}
+
+function calculateFare(km, vehicle, options) {
+  const base = state.settings.baseFare + (km * state.settings.perKm);
+  const vehMult = VEHICLE_CATEGORIES[vehicle]?.multiplier || 1;
+  const optPrice = options.reduce((sum, opt) => sum + (RIDE_OPTIONS[opt]?.price || 0), 0);
+  return (base * vehMult) + optPrice;
+}
+
+function pRequest() {
+  state.ride.status = 'searching';
+  pStep('search');
+  setTimeout(() => {
+    state.ride.driver = { id: '1', name: 'Kebede Alemu', rating: 4.8, vehicle: 'Toyota Land Cruiser', plate: 'AA-56789' };
+    state.ride.status = 'accepted';
+    pStep('ride');
+    toast('✅ Driver found!');
+  }, 3000);
+}
+
+function pCancel() {
+  state.ride = null;
+  pStep('input');
+  toast('Ride cancelled');
+}
+
+function pNewRide() {
+  state.ride = null;
+  pStep('input');
+}
+
+function pSubmitRate() {
+  toast('✅ Rating submitted');
+  pNewRide();
+}
+
+function pRate(stars) {
+  document.querySelectorAll('#p-stars .star').forEach((s, i) => {
+    s.classList.toggle('on', i < stars);
+  });
+}
+
+// DRIVER FUNCTIONS
+function dShowPage(page) {
+  document.querySelectorAll('#app-driver > div:not(.hdr)').forEach(d => d.style.display = 'none');
+  document.getElementById(page).style.display = page === 'd-dashboard' ? 'flex' : 'flex';
+  if (page === 'd-dashboard') {
+    document.getElementById('d-nav-auth').style.display = 'none';
+    document.getElementById('d-nav-user').style.display = 'flex';
+  } else {
+    document.getElementById('d-nav-auth').style.display = 'flex';
+    document.getElementById('d-nav-user').style.display = 'none';
+  }
+}
+
+function dLogin() {
+  const email = document.getElementById('d-em').value;
+  if (!email) { toast('Enter email'); return; }
+  state.user = { id: '1', name: 'Kebede Alemu', email, role: 'driver', vehicle: 'Toyota Land Cruiser', plate: 'AA-56789', category: 'LUX_SUV' };
+  dShowPage('d-dashboard');
+  toast('✅ Logged in');
+}
+
+function dRegister() {
+  const name = document.getElementById('d-rn').value;
+  const email = document.getElementById('d-re').value;
+  const phone = document.getElementById('d-rp').value;
+  const plate = document.getElementById('d-rpl').value;
+  const make = document.getElementById('d-rmk').value;
+  const model = document.getElementById('d-rmd').value;
+  
+  if (!name || !email || !phone || !plate || !make || !model) { 
+    toast('❌ Please fill all required fields'); 
+    return; 
+  }
+  
+  // Check if face recognition photo is uploaded
+  if (!document.getElementById('d-face-preview').textContent.includes('✅')) {
+    toast('❌ Face recognition photo required');
+    return;
+  }
+  
+  // Check if plate photos are uploaded
+  if (!document.getElementById('d-plate-front-preview').textContent.includes('✅')) {
+    toast('❌ Front plate photo required');
+    return;
+  }
+  
+  if (!document.getElementById('d-plate-rear-preview').textContent.includes('✅')) {
+    toast('❌ Rear plate photo required');
+    return;
+  }
+  
+  state.user = { 
+    id: '2', 
+    name, 
+    email,
+    phone,
+    role: 'driver', 
+    vehicle: `${make} ${model}`, 
+    plate: plate, 
+    category: document.getElementById('d-rcat').value,
+    vehicleType: document.getElementById('d-rvtype').value,
+    engineNumber: document.getElementById('d-ren').value,
+    chassisNumber: document.getElementById('d-rcn').value,
+    faceRecognition: true,
+    documentsVerified: true,
+    plateDocumented: true,
+    status: 'pending_verification'
+  };
+  
+  // Send notification
+  addNotification('🎉 Registration Complete', 'Your documents are under review. You will be notified once verified.', 'info');
+  
+  dShowPage('d-dashboard');
+  toast('✅ Registration submitted for verification');
+}
+
+function dReg2() {
+  const name = document.getElementById('d-rn').value;
+  if (!name) { toast('❌ Enter your name'); return; }
+  
+  document.getElementById('d-rs1').style.display = 'none';
+  document.getElementById('d-rs2').style.display = 'block';
+  document.getElementById('dsb1').classList.remove('on');
+  document.getElementById('dsb2').classList.add('on');
+  toast('Step 2: Vehicle Information');
+}
+
+function dReg3() {
+  const plate = document.getElementById('d-rpl').value;
+  const make = document.getElementById('d-rmk').value;
+  
+  if (!plate || !make) { 
+    toast('❌ Please fill vehicle details'); 
+    return; 
+  }
+  
+  document.getElementById('d-rs2').style.display = 'none';
+  document.getElementById('d-rs3').style.display = 'block';
+  document.getElementById('dsb2').classList.remove('on');
+  document.getElementById('dsb3').classList.add('on');
+  toast('Step 3: Face Recognition & Documents');
+}
+
+function dReg4() {
+  // Check if face photo is uploaded
+  if (!document.getElementById('d-face-preview').textContent.includes('✅')) {
+    toast('❌ Face recognition photo required');
+    return;
+  }
+  
+  document.getElementById('d-rs3').style.display = 'none';
+  document.getElementById('d-rs4').style.display = 'block';
+  document.getElementById('dsb3').classList.remove('on');
+  document.getElementById('dsb4').classList.add('on');
+  toast('Step 4: Plate Documentation');
+}
+
+function dRegBack() {
+  document.getElementById('d-rs2').style.display = 'none';
+  document.getElementById('d-rs1').style.display = 'block';
+  document.getElementById('dsb2').classList.remove('on');
+  document.getElementById('dsb1').classList.add('on');
+}
+
+function dRegBack2() {
+  document.getElementById('d-rs3').style.display = 'none';
+  document.getElementById('d-rs2').style.display = 'block';
+  document.getElementById('dsb3').classList.remove('on');
+  document.getElementById('dsb2').classList.add('on');
+}
+
+function dRegBack3() {
+  document.getElementById('d-rs4').style.display = 'none';
+  document.getElementById('d-rs3').style.display = 'block';
+  document.getElementById('dsb4').classList.remove('on');
+  document.getElementById('dsb3').classList.add('on');
+}
+
+// Handle face recognition upload
+function handleFaceUpload(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('d-face-preview').innerHTML = '✅ Face photo uploaded';
+      document.getElementById('d-face-preview').style.color = 'var(--grn)';
+      toast('✅ Face photo captured');
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+// Handle document uploads
+function handleDocUpload(event, docType) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const previewId = {
+        'id': 'd-id-preview',
+        'license': 'd-lic-preview',
+        'plate-front': 'd-plate-front-preview',
+        'plate-rear': 'd-plate-rear-preview',
+        'registration': 'd-reg-preview'
+      }[docType];
+      
+      if (previewId) {
+        document.getElementById(previewId).innerHTML = '✅ Document uploaded';
+        document.getElementById(previewId).style.color = 'var(--grn)';
+        toast(`✅ ${docType} document uploaded`);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+// Update car models based on vehicle type
+function updateCarModels() {
+  const vehicleType = document.getElementById('d-rvtype').value;
+  const models = {
+    'sedan': ['Toyota Corolla', 'Honda Civic', 'Hyundai Elantra', 'Nissan Altima'],
+    'suv': ['Toyota RAV4', 'Honda CR-V', 'Hyundai Santa Fe', 'Nissan Rogue'],
+    'van': ['Toyota Hiace', 'Mercedes Sprinter', 'Ford Transit', 'Nissan NV'],
+    'minibus': ['Toyota Coaster', 'Hyundai County', 'Isuzu NQR', 'Mitsubishi Rosa'],
+    'truck': ['Toyota Land Cruiser', 'Hino 500', 'Isuzu NPR', 'Volvo FM'],
+    'luxury': ['BMW 7 Series', 'Mercedes S-Class', 'Audi A8', 'Lexus LS']
+  };
+  
+  // Update model field with selected type
+  if (vehicleType && models[vehicleType]) {
+    toast(`✅ ${vehicleType.toUpperCase()} selected`);
+  }
+}
+
+function dLogout() {
+  state.user = null;
+  dShowPage('d-login');
+  toast('Logged out');
+}
+
+function dToggle() {
+  const online = !state.user.online;
+  state.user.online = online;
+  const otog = document.getElementById('d-otog');
+  if (online) {
+    otog.classList.add('on');
+    document.getElementById('d-otic').textContent = '🟢';
+    document.getElementById('d-otit').textContent = 'You are Online';
+    document.getElementById('d-osub').textContent = 'Waiting for ride requests...';
+    document.getElementById('d-obtn').textContent = 'Go Offline';
+    toast('✅ You are online');
+  } else {
+    otog.classList.remove('on');
+    document.getElementById('d-otic').textContent = '⭕';
+    document.getElementById('d-otit').textContent = 'You are Offline';
+    document.getElementById('d-osub').textContent = 'Go online to receive requests';
+    document.getElementById('d-obtn').textContent = 'Go Online';
+    toast('You are offline');
+  }
+}
+
+function dNext() {
+  toast('Trip started - Meter running');
+}
+
+function dAccept() {
+  document.getElementById('d-popup').classList.add('hidden');
+  document.getElementById('d-noride').style.display = 'none';
+  document.getElementById('d-aride').style.display = 'block';
+  toast('✅ Ride accepted');
+}
+
+function dDecline() {
+  document.getElementById('d-popup').classList.add('hidden');
+  toast('Ride declined');
+}
+
+// ADMIN FUNCTIONS
+function aShowPage(page) {
+  document.querySelectorAll('#app-admin > div:not(.hdr)').forEach(d => d.style.display = 'none');
+  document.getElementById(page).style.display = 'flex';
+}
+
+function aLogin() {
+  const email = document.getElementById('a-em').value;
+  if (!email) { toast('Enter email'); return; }
+  state.user = { id: 'admin', email, role: 'admin' };
+  document.getElementById('a-login').style.display = 'none';
+  document.getElementById('a-main').style.display = 'flex';
+  document.getElementById('a-nav-user').style.display = 'flex';
+  aLoadDashboard();
+  toast('✅ Admin logged in');
+}
+
+function aLogout() {
+  state.user = null;
+  document.getElementById('a-login').style.display = 'flex';
+  document.getElementById('a-main').style.display = 'none';
+  document.getElementById('a-nav-user').style.display = 'none';
+  toast('Logged out');
+}
+
+function aSection(sec) {
+  document.querySelectorAll('.adsec').forEach(s => s.classList.remove('on'));
+  document.getElementById(`asec-${sec}`).classList.add('on');
+  document.querySelectorAll('.adnav').forEach(n => n.classList.remove('on'));
+  document.getElementById(`anav-${sec}`).classList.add('on');
+}
+
+function aLoadDashboard() {
+  document.getElementById('as-pax').textContent = '1,245';
+  document.getElementById('as-drv').textContent = '342';
+  document.getElementById('as-rides').textContent = '8,932';
+  document.getElementById('as-rev').textContent = '2.4M';
+}
+
+function aRF(role) {
+  document.querySelectorAll('#asec-users .btn').forEach(b => b.classList.remove('on'));
+  event.target.classList.add('on');
+  aLoadUsers();
+}
+
+function aLoadUsers() {
+  const html = `
+    <tr><td>Abebe Kebede</td><td>abebe@example.com</td><td><span class="bdg bg-blu">Passenger</span></td><td><span class="bdg bg-grn">Active</span></td><td>⭐ 4.8</td><td><button class="btn bg" style="font-size:11px">Suspend</button></td></tr>
+    <tr><td>Kebede Alemu</td><td>driver@example.com</td><td><span class="bdg bg-grn">Driver</span></td><td><span class="bdg bg-grn">Verified</span></td><td>⭐ 4.9</td><td><button class="btn bg" style="font-size:11px">Suspend</button></td></tr>
+  `;
+  document.getElementById('a-utbody').innerHTML = html;
+  document.getElementById('a-ucnt').textContent = '2 users';
+}
+
+function aSF(status) {
+  document.querySelectorAll('#asec-rides .btn').forEach(b => b.classList.remove('on'));
+  event.target.classList.add('on');
+  aLoadRides();
+}
+
+function aLoadRides() {
+  const html = `
+    <tr><td>Abebe</td><td>Kebede</td><td>872.50 ETB</td><td>6.8 km</td><td><span class="bdg bg-grn">Completed</span></td><td>Today</td></tr>
+  `;
+  document.getElementById('a-rtbody').innerHTML = html;
+  document.getElementById('a-rcnt').textContent = '1 ride';
+}
+
+function aFarePreview() {
+  const bf = parseFloat(document.getElementById('a-bf').value) || 30;
+  const pk = parseFloat(document.getElementById('a-pk').value) || 25;
+  document.getElementById('a-fml').textContent = `${bf} + (km × ${pk})`;
+  state.settings = { baseFare: bf, perKm: pk };
+}
+
+function aSaveSettings() {
+  document.getElementById('a-saved').style.display = 'block';
+  setTimeout(() => document.getElementById('a-saved').style.display = 'none', 3000);
+  toast('✅ Settings saved');
+}
+
+window.addEventListener('load', () => {
+  showSplash();
+});
+</script>
+</body>
+</html>
